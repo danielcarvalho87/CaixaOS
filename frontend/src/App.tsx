@@ -8,6 +8,7 @@ import { ContactsPage } from '@/pages/ContactsPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { OverviewPage } from '@/pages/OverviewPage';
 import { RegisterPage } from '@/pages/RegisterPage';
+import { TransactionsPage } from '@/pages/TransactionsPage';
 
 export function App() {
   return (
@@ -21,16 +22,7 @@ export function App() {
           <Route path="/accounts" element={<AccountsPage />} />
           <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/contacts" element={<ContactsPage />} />
-          <Route
-            path="/transactions"
-            element={
-              <ComingSoonPage
-                title="Fluxo de Caixa"
-                phase="Fase 2 · Motor Financeiro"
-                description="Lançamentos com 3 datas (competência, vencimento e pagamento), parcelamento automático, baixa rápida e ponte de Pró-labore PJ → PF."
-              />
-            }
-          />
+          <Route path="/transactions" element={<TransactionsPage />} />
           <Route
             path="/contracts"
             element={

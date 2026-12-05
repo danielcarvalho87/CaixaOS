@@ -51,12 +51,7 @@ export function AppShell() {
 
   const mainItems: NavItem[] = [
     { to: '/', label: 'Visão Geral', icon: LayoutDashboard },
-    {
-      to: '/transactions',
-      label: 'Fluxo de Caixa',
-      icon: ArrowLeftRight,
-      badge: 'Fase 2',
-    },
+    { to: '/transactions', label: 'Fluxo de Caixa', icon: ArrowLeftRight },
   ];
 
   // Regra de negócio 1: Contratos Recorrentes e Produção/Projetos são exclusivos do workspace BUSINESS

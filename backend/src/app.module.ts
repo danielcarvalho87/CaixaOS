@@ -6,6 +6,8 @@ import { CategoriesModule } from './categories/categories.module';
 import { ContactsModule } from './contacts/contacts.module';
 import { HealthModule } from './health/health.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { TransactionsModule } from './transactions/transactions.module';
+import { TransfersModule } from './transfers/transfers.module';
 import { WorkspacesModule } from './workspaces/workspaces.module';
 
 @Module({
@@ -20,6 +22,8 @@ import { WorkspacesModule } from './workspaces/workspaces.module';
     AccountsModule,
     CategoriesModule,
     ContactsModule,
+    TransactionsModule,
+    TransfersModule,
   ],
 })
 export class AppModule {}

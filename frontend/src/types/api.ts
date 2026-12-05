@@ -9,6 +9,9 @@ export type AccountType =
   | 'CREDIT_CARD';
 
 export type TransactionType = 'INCOME' | 'EXPENSE' | 'TRANSFER';
+export type TransactionStatus = 'PENDING' | 'PAID' | 'OVERDUE' | 'CANCELED';
+export type PaymentMethod = 'PIX' | 'BOLETO' | 'CARD' | 'TED' | 'CASH';
+export type InstallmentMode = 'DIVIDE_TOTAL' | 'REPEAT_VALUE';
 export type ContactRole = 'CLIENT' | 'SUPPLIER' | 'FREELANCER';
 
 export interface User {
@@ -68,4 +71,38 @@ export interface Contact {
   phone: string | null;
   pixKey: string | null;
   role: ContactRole;
+}
+
+export interface Transaction {
+  id: string;
+  workspaceId: string;
+  accountId: string;
+  categoryId: string | null;
+  contactId: string | null;
+  recurringContractId: string | null;
+  projectId: string | null;
+  transferPairId: string | null;
+  type: TransactionType;
+  description: string;
+  amountCents: number;
+  competenceMonth: string;
+  dueDate: string;
+  paidAt: string | null;
+  status: TransactionStatus;
+  paymentMethod: PaymentMethod | null;
+  nfIssued: boolean;
+  installmentNumber: number | null;
+  installmentTotal: number | null;
+  notes: string | null;
+  createdAt: string;
+  updatedAt: string;
+  account: { id: string; name: string; type: AccountType };
+  category: {
+    id: string;
+    name: string;
+    color: string | null;
+    type: TransactionType;
+  } | null;
+  contact: { id: string; name: string; role: ContactRole } | null;
+  project?: { id: string; code: string; title: string } | null;
 }

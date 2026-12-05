@@ -5,7 +5,11 @@ import type {
   Category,
   Contact,
   ContactRole,
+  InstallmentMode,
   MeResponse,
+  PaymentMethod,
+  Transaction,
+  TransactionStatus,
   TransactionType,
   Workspace,
 } from '@/types/api';
@@ -275,4 +279,129 @@ export const contactsApi = {
       `/workspaces/${workspaceId}/contacts/${id}`,
       { method: 'DELETE' },
     ),
+};
+
+export interface TransactionFilters {
+  month?: string;
+  status?: TransactionStatus;
+  type?: TransactionType;
+  accountId?: string;
+  projectId?: string;
+  search?: string;
+}
+
+export interface CreateTransactionPayload {
+  accountId: string;
+  categoryId?: string;
+  contactId?: string;
+  projectId?: string;
+  type: TransactionType;
+  description: string;
+  amountCents: number;
+  competenceMonth: string;
+  dueDate: string;
+  paidAt?: string;
+  status?: TransactionStatus;
+  paymentMethod?: PaymentMethod;
+  nfIssued?: boolean;
+  installmentTotal?: number;
+  installmentMode?: InstallmentMode;
+  notes?: string;
+}
+
+export interface UpdateTransactionPayload {
+  accountId?: string;
+  categoryId?: string | null;
+  contactId?: string | null;
+  projectId?: string | null;
+  type?: TransactionType;
+  description?: string;
+  amountCents?: number;
+  competenceMonth?: string;
+  dueDate?: string;
+  paidAt?: string | null;
+  status?: TransactionStatus;
+  paymentMethod?: PaymentMethod | null;
+  nfIssued?: boolean;
+  notes?: string | null;
+}
+
+export interface PayTransactionPayload {
+  paidAt?: string;
+  amountCents?: number;
+  paymentMethod?: PaymentMethod;
+  nfIssued?: boolean;
+}
+
+export interface ProLaborePayload {
+  businessAccountId: string;
+  personalAccountId: string;
+  amountCents: number;
+  competenceMonth: string;
+  dueDate: string;
+  paidAt?: string;
+  status?: 'PAID' | 'PENDING';
+  description?: string;
+  paymentMethod?: PaymentMethod;
+  businessCategoryId?: string;
+  personalCategoryId?: string;
+  notes?: string;
+}
+
+export const transactionsApi = {
+  list: (workspaceId: string, filters?: TransactionFilters) => {
+    const params = new URLSearchParams();
+    if (filters?.month) params.set('month', filters.month);
+    if (filters?.status) params.set('status', filters.status);
+    if (filters?.type) params.set('type', filters.type);
+    if (filters?.accountId) params.set('accountId', filters.accountId);
+    if (filters?.projectId) params.set('projectId', filters.projectId);
+    if (filters?.search?.trim()) params.set('search', filters.search.trim());
+    const qs = params.toString();
+    return apiRequest<Transaction[]>(
+      `/workspaces/${workspaceId}/transactions${qs ? `?${qs}` : ''}`,
+    );
+  },
+  create: (workspaceId: string, payload: CreateTransactionPayload) =>
+    apiRequest<Transaction | Transaction[]>(
+      `/workspaces/${workspaceId}/transactions`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+  update: (
+    workspaceId: string,
+    id: string,
+    payload: UpdateTransactionPayload,
+  ) =>
+    apiRequest<Transaction>(`/workspaces/${workspaceId}/transactions/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(payload),
+    }),
+  pay: (workspaceId: string, id: string, payload: PayTransactionPayload) =>
+    apiRequest<Transaction>(
+      `/workspaces/${workspaceId}/transactions/${id}/pay`,
+      {
+        method: 'PATCH',
+        body: JSON.stringify(payload),
+      },
+    ),
+  remove: (workspaceId: string, id: string, deletePair = false) =>
+    apiRequest<{ deleted: boolean; count: number; id: string }>(
+      `/workspaces/${workspaceId}/transactions/${id}${deletePair ? '?deletePair=true' : ''}`,
+      { method: 'DELETE' },
+    ),
+};
+
+export const transfersApi = {
+  createProLabore: (payload: ProLaborePayload) =>
+    apiRequest<{
+      transferPairId: string;
+      businessTransaction: Transaction;
+      personalTransaction: Transaction;
+    }>('/transfers/pro-labore', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
 };
