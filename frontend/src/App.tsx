@@ -8,6 +8,7 @@ import { ContactsPage } from '@/pages/ContactsPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { OverviewPage } from '@/pages/OverviewPage';
 import { RegisterPage } from '@/pages/RegisterPage';
+import { ReportsPage } from '@/pages/ReportsPage';
 import { TransactionsPage } from '@/pages/TransactionsPage';
 
 export function App() {
@@ -23,6 +24,7 @@ export function App() {
           <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/contacts" element={<ContactsPage />} />
           <Route path="/transactions" element={<TransactionsPage />} />
+          <Route path="/reports" element={<ReportsPage />} />
           <Route
             path="/contracts"
             element={

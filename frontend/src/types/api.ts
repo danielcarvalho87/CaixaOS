@@ -106,3 +106,69 @@ export interface Transaction {
   contact: { id: string; name: string; role: ContactRole } | null;
   project?: { id: string; code: string; title: string } | null;
 }
+
+export interface CategorySummaryItem {
+  categoryId: string | null;
+  name: string;
+  color: string;
+  paidCents: number;
+  plannedCents: number;
+  percentage: number;
+}
+
+export interface MonthlyCashflowPoint {
+  month: string;
+  incomePaidCents: number;
+  incomePlannedCents: number;
+  expensePaidCents: number;
+  expensePlannedCents: number;
+  netPaidCents: number;
+  netPlannedCents: number;
+}
+
+export interface HorizonProjection {
+  days: 30 | 60 | 90;
+  expectedIncomeCents: number;
+  expectedExpenseCents: number;
+  projectedNetCents: number;
+  projectedEndBalanceCents: number;
+}
+
+export interface AccountBalanceItem {
+  id: string;
+  name: string;
+  type: AccountType;
+  workspaceId: string;
+  workspaceType: WorkspaceType;
+  initialBalanceCents: number;
+  paidIncomeCents: number;
+  paidExpenseCents: number;
+  currentBalanceCents: number;
+  creditLimitCents: number | null;
+  openInvoiceCents: number;
+}
+
+export interface DashboardSummaryResponse {
+  scope: WorkspaceScope;
+  month: string;
+  kpis: {
+    incomePaidCents: number;
+    incomePlannedCents: number;
+    expensePaidCents: number;
+    expensePlannedCents: number;
+    netPaidCents: number;
+    netPlannedCents: number;
+    overdueCount: number;
+    overdueCents: number;
+    currentBalanceCents: number;
+    mrrCents: number;
+    arrCents: number;
+    activeProjectsCount: number;
+    neutralizedProLaboreCents: number;
+  };
+  cashflowSeries: MonthlyCashflowPoint[];
+  projection30_60_90: HorizonProjection[];
+  expensesByCategory: CategorySummaryItem[];
+  incomesByCategory: CategorySummaryItem[];
+  accountBalances: AccountBalanceItem[];
+}

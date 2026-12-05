@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import {
   ArrowLeftRight,
+  BarChart3,
   Briefcase,
   Building2,
   CreditCard,
@@ -52,6 +53,7 @@ export function AppShell() {
   const mainItems: NavItem[] = [
     { to: '/', label: 'Visão Geral', icon: LayoutDashboard },
     { to: '/transactions', label: 'Fluxo de Caixa', icon: ArrowLeftRight },
+    { to: '/reports', label: 'Relatórios', icon: BarChart3 },
   ];
 
   // Regra de negócio 1: Contratos Recorrentes e Produção/Projetos são exclusivos do workspace BUSINESS

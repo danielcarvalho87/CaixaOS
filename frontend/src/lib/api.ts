@@ -5,6 +5,7 @@ import type {
   Category,
   Contact,
   ContactRole,
+  DashboardSummaryResponse,
   InstallmentMode,
   MeResponse,
   PaymentMethod,
@@ -404,4 +405,20 @@ export const transfersApi = {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
+};
+
+export const dashboardApi = {
+  summary: (params: {
+    workspaceId?: string;
+    month: string;
+    months?: 6 | 12;
+  }) => {
+    const qs = new URLSearchParams();
+    if (params.workspaceId) qs.set('workspaceId', params.workspaceId);
+    qs.set('month', params.month);
+    if (params.months) qs.set('months', String(params.months));
+    return apiRequest<DashboardSummaryResponse>(
+      `/dashboard/summary?${qs.toString()}`,
+    );
+  },
 };
